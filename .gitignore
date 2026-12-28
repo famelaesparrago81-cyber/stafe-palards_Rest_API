@@ -1,0 +1,13 @@
+# Local credentials and Python-generated files
+.env
+backend/.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+/stafe-palards/
+/members.md
+/documentation/project-overview/Members.md
+/frontend/assets/media/*.mp4
+/video_of_demo/

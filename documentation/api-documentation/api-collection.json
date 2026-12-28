@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Sta.fe Palards FastAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000"},
+    {"key": "customerToken", "value": ""},
+    {"key": "adminToken", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Store bootstrap",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/api/store/bootstrap", "body": {"mode": "raw", "raw": "{}"}}
+    },
+    {
+      "name": "Customer login",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/api/store/login", "body": {"mode": "raw", "raw": "{\"id\":\"demo_customer\",\"password\":\"alem1234\"}"}}
+    },
+    {
+      "name": "Admin login",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/api/admin/login", "body": {"mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"admin1234\"}"}}
+    },
+    {
+      "name": "Protected customer profile",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{customerToken}}"}], "url": "{{baseUrl}}/api/users/me"}
+    },
+    {
+      "name": "Protected auth check",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{customerToken}}"}], "url": "{{baseUrl}}/api/auth/me"}
+    }
+  ]
+}

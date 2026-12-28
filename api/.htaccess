@@ -1,0 +1,5 @@
+# Only store.php and admin.php may be opened from the browser
+<FilesMatch "^(config|db)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

@@ -1,0 +1,11 @@
+admins 1
+  (admin authentication)
+
+customers 1 --- * cart_items * --- 1 products
+customers 1 --- * orders --- * order_items
+customers 1 --- * receipts --- * receipt_items
+categories 1 --- * products
+products * --- 1 categories
+payment_methods 1 --- * orders
+settings
+login_logs * --- 0..1 admins/customers

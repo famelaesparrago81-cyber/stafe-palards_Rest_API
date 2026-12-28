@@ -1,0 +1,11 @@
+FAST START
+==========
+
+1. Double-click start-project.bat. It starts MySQL and FastAPI if needed, then opens the website.
+2. Keep the FastAPI and XAMPP MySQL windows open while using the app.
+3. If startup reports an error, check the FastAPI and XAMPP MySQL windows.
+4. To start FastAPI manually instead, open PowerShell and run:
+   Set-Location "C:\xampp\htdocs\stafe-palards_Rest_API"
+   .\start-fastapi.bat
+5. Admin: http://localhost/stafe-palards_Rest_API/admin.php
+6. API docs: http://127.0.0.1:8000/docs

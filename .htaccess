@@ -1,0 +1,4 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^images/(.*)$ frontend/assets/images/$1 [L]
+</IfModule>

@@ -1,0 +1,173 @@
+/* Sta.fe Palards Store — admin panel additions.
+   Builds on frontend/css/style.css so the admin looks like the customer app. */
+
+.sidebar { display: flex; flex-direction: column; overflow-y: auto; }
+.sidebar-brand span { color: var(--forest-deep); }
+.view-store { margin-top: auto; display: flex; align-items: center; gap: 1rem; padding: .7rem 1.4rem; border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 600; border: 1.5px dashed rgba(13, 26, 15, .35); }
+.view-store:hover { background: rgba(255, 255, 255, .45); color: var(--ink); }
+.view-store .ic { width: 1.3rem; height: 1.3rem; }
+@media (min-width: 992px) { .sidebar .side-nav { margin-bottom: 1.5rem; } }
+
+.hint { font-size: .88rem; color: var(--muted); margin: .35rem 0 0 .9rem; }
+.p-box { padding: .6rem 1.6rem 1.6rem; }
+.admin-box { height: auto; }
+.admin-box .box-head h3 { font-size: 1.45rem; }
+
+/* Stat cards */
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.stat-card { border: 1px solid #48b85a; border-radius: 6px; background: #f3fcf2; padding: 1.2rem 1.3rem; display: flex; gap: 1rem; align-items: center; text-decoration: none; color: var(--ink); box-shadow: 0 4px 4px rgba(0, 0, 0, .08); transition: transform .15s, box-shadow .15s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(36, 84, 42, .16); color: var(--ink); }
+.stat-card .s-ic { width: 52px; height: 52px; border-radius: 50%; background: var(--forest); color: #fff; display: grid; place-items: center; flex: none; }
+.stat-card .s-ic .ic { width: 26px; height: 26px; }
+.stat-card b { display: block; font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.stat-card span { display: block; font-size: .95rem; color: var(--muted); }
+.report-controls > div:first-child { min-width: 190px; }
+.report-controls input[type="date"] { min-width: 165px; }
+#reportStats { margin-bottom: 1.5rem; }
+
+.mini-row { display: grid; grid-template-columns: 1fr auto auto; gap: .8rem 1.2rem; align-items: center; padding: .85rem 1.6rem; border-top: 1px solid #e3e9e4; }
+.mini-row:first-child { border-top: 0; }
+.mini-row .o-id { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mini-row small { display: block; color: var(--muted); }
+.mini-row .amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mini-row .status { font-size: .9rem; padding: .2rem .7rem; }
+.status-bars { padding: .4rem 1.6rem 1.6rem; display: grid; gap: 1rem; }
+.status-bars .bar-label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: .3rem; font-variant-numeric: tabular-nums; }
+.status-bars .bar { height: 12px; border-radius: 6px; background: #e2e8e3; overflow: hidden; }
+.status-bars .bar span { display: block; height: 100%; background: var(--forest); border-radius: 6px; }
+.chart-frame { padding: .8rem 1.6rem 1.6rem; }
+.dashboard-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-gridline { stroke: #e2e8e3; stroke-width: 1; }
+.chart-axis-label { fill: var(--muted); font: 12px Inter, Arial, sans-serif; }
+.chart-area { fill: rgba(36, 84, 42, .12); }
+.chart-line { fill: none; stroke: var(--forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart-point { fill: #fff; stroke: var(--forest); stroke-width: 3; }
+.chart-bar { fill: var(--forest); }
+
+/* Admin tables: same look as the customer tables, a bit more compact */
+.admin-table { min-width: 820px; }
+.admin-table th { background: var(--mint); font-size: 1.05rem; padding: 1.1rem 1rem .9rem; }
+.admin-table td { font-size: 1rem; padding: .85rem 1rem; }
+.admin-table tbody tr:first-child td { padding-top: .85rem; }
+.admin-table tbody tr:hover td { background: #f8fdf7; }
+.admin-table .thumb { width: 64px; height: 64px; }
+.admin-table .prod-cell { gap: 1rem; min-width: 220px; }
+.admin-table .prod-cell small { display: block; color: var(--muted); font-weight: 400; font-size: .88rem; }
+.admin-table .status { font-size: .92rem; padding: .25rem .7rem; }
+.admin-table .pill { font-size: .92rem; padding: .25rem .8rem; }
+.admin-table .form-switch .form-check-input { width: 2.6em; height: 1.4em; cursor: pointer; margin: 0; float: none; }
+.admin-table .form-switch { padding: 0; margin: 0; display: flex; justify-content: center; }
+.inventory-stock-input { min-width: 115px; max-width: 150px; }
+.cat-thumb { width: 56px; height: 56px; border: 1px solid #48b85a; border-radius: 6px; background: #f3fcf2; display: grid; place-items: center; overflow: hidden; flex: none; }
+.cat-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cat-thumb .ic { width: 60%; height: 60%; }
+.tag-hidden { display: inline-block; margin-left: .4rem; font-size: .75rem; font-weight: 700; color: #7a5c09; background: #f6e7ae; border-radius: 999px; padding: .1rem .5rem; vertical-align: middle; }
+.status-select { width: auto; min-width: 170px; font-weight: 600; font-size: .95rem; padding-block: .3rem; border-radius: 6px; }
+.status-select.pending { background-color: #fde7d2; color: #9a4b0b; border-color: #e6a868; }
+.status-select.processing { background-color: #f2eeb0; color: #8d7b1f; border-color: #c9a92a; }
+.status-select.out { background-color: #bde0f5; color: #1c78c7; border-color: #5c9fd9; }
+.status-select.delivered { background-color: #a8eeb9; color: #1d5f2b; border-color: #48b85a; }
+
+.row-actions { display: flex; gap: .4rem; justify-content: flex-end; flex-wrap: nowrap; }
+.act { border: 1px solid var(--forest); background: #fff; color: var(--forest); border-radius: 6px; padding: .35rem .55rem; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.act:hover { background: var(--leaf-soft); }
+.act.danger { border-color: #c64545; color: #b02a2a; }
+.act.danger:hover { background: #fdecec; }
+.act:disabled { opacity: .4; cursor: not-allowed; background: #fff; }
+.act .ic { width: 1.05rem; height: 1.05rem; }
+
+.empty-cell { padding: 0 !important; }
+.empty-cell .empty-state { margin: 1rem; }
+
+/* Image picker */
+.img-drop { position: relative; aspect-ratio: 205 / 177; border: 1px dashed #48b85a; border-radius: 6px; background: #f3fcf2; display: grid; place-items: center; overflow: hidden; }
+.img-drop.sm { aspect-ratio: 1; max-width: 180px; }
+.img-drop img { position: absolute; inset: .5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); object-fit: contain; background: #fff; }
+.img-drop.cover img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.img-drop.sm img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.img-empty { display: grid; justify-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; text-align: center; padding: 1rem; }
+.img-empty .ic { width: 2.2rem; height: 2.2rem; color: var(--forest); }
+.file-btn { cursor: pointer; margin: 0; }
+.file-btn:focus-within { outline: 3px solid #1d7a2c; outline-offset: 2px; }
+.banner-edit { display: grid; gap: .7rem; }
+.banner-edit img { width: 100%; max-width: 520px; aspect-ratio: 977 / 404; object-fit: cover; border-radius: 10px; border: 1px solid #cfe3d1; }
+
+/* Payment rows in settings */
+.pay-admin { display: grid; grid-template-columns: 52px 1fr auto; gap: 1rem; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: .7rem 1rem; background: #fff; }
+.pay-admin img { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
+.pay-admin b { display: block; }
+.pay-admin span { display: block; font-size: .9rem; color: var(--muted); }
+.pay-admin .form-switch .form-check-input { width: 2.6em; height: 1.4em; cursor: pointer; }
+
+/* Danger buttons */
+.btn-danger-green { background: #b02a2a; color: #fff; border: 0; border-radius: 8px; padding: .55rem 1.1rem; font-weight: 600; display: inline-flex; align-items: center; gap: .5rem; }
+.btn-danger-green:hover { background: #8e1f1f; }
+.btn-outline-danger-soft { background: #fff; color: #b02a2a; border: 1.5px solid #e1a3a3; border-radius: 8px; padding: .6rem 1rem; font-weight: 600; display: inline-flex; align-items: center; gap: .6rem; text-align: left; }
+.btn-outline-danger-soft:hover { background: #fdecec; }
+.danger-box .box-head h3 { color: #8a1c1c; }
+
+.modal .field-label { margin-left: 0; font-size: 1rem; }
+
+@media (max-width: 1199.98px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) {
+  .stat-grid { grid-template-columns: 1fr; gap: .8rem; }
+  .p-box { padding: .4rem 1rem 1.2rem; }
+  .mini-row { padding: .8rem 1rem; grid-template-columns: 1fr auto; }
+  .mini-row .status { grid-column: 1 / -1; justify-self: start; }
+}
+
+#appToast.toast-error { background: #8a1c1c; }
+
+/* Login logs */
+.who { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: .2rem .7rem; }
+.who .ic { width: .95rem; height: .95rem; }
+.who.admin { background: #24542a; color: #fff; }
+.who.customer { background: var(--leaf-soft); color: var(--forest); border: 1px solid #48b85a; }
+.ev { display: inline-block; border-radius: 6px; padding: .2rem .7rem; font-weight: 700; font-size: .88rem; border: 1px solid; }
+.ev.success { background: #a8eeb9; color: #1d5f2b; border-color: #48b85a; }
+.ev.failed { background: #fdecec; color: #8a1c1c; border-color: #e1a3a3; }
+.ev.logout { background: #e9ecef; color: #3d4741; border-color: #c3c9c5; }
+.log-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.log-time small, .log-dev small { display: block; color: var(--muted); }
+.log-dev { max-width: 260px; }
+.is-busy { opacity: .6; pointer-events: none; }
+
+/* ================= Orders slip (receipt style) ================= */
+.slip-modal-body { background: #eef2ee; }
+.slip-filter { display: flex; align-items: end; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.slip-filter-field { display: grid; gap: .3rem; flex: 1 1 200px; min-width: 0; }
+.slip-filter .form-select { width: 100%; }
+.slip-preview { display: flex; justify-content: center; }
+.slip-preview .slip { box-shadow: 0 6px 20px rgba(0, 0, 0, .14); }
+.slip { width: 80mm; max-width: 100%; background: #fff; color: #000; padding: 6mm 4.5mm 7mm; font-family: "Courier New", Courier, monospace; font-size: 11.5px; line-height: 1.35; }
+.slip-head { text-align: center; padding-bottom: 3mm; border-bottom: 1px dashed #000; }
+.slip-logo { width: 22mm; height: 22mm; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 2mm; }
+.slip-name { font-family: var(--font-body); font-weight: 800; font-size: 17px; letter-spacing: .01em; }
+.slip-store { font-size: 10.5px; letter-spacing: .35em; margin-top: -1px; }
+.slip-title { margin-top: 2mm; font-weight: 700; font-size: 12.5px; letter-spacing: .12em; }
+.slip-meta { padding: 2.5mm 0; border-bottom: 1px dashed #000; }
+.slip-meta div, .slip-sum div { display: flex; justify-content: space-between; gap: 2mm; }
+.slip-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 1mm 0; }
+.slip-table th { font-weight: 700; text-align: left; padding: 1.6mm 0 1.2mm; border-bottom: 1px dashed #000; font-size: 10.5px; text-transform: uppercase; }
+.slip-table td { padding: 1.4mm 1mm 1.4mm 0; vertical-align: top; font-size: 10.5px; overflow-wrap: anywhere; }
+.slip-table tbody tr + tr td { border-top: 1px dotted #999; }
+.slip-table .s-order { width: 37%; }
+.slip-table td.s-order { white-space: nowrap; font-size: 9.5px; letter-spacing: -.02em; }
+.slip-table .s-cust { width: 24%; }
+.slip-table .s-date { width: 16%; white-space: nowrap; }
+.slip-table .s-total { width: 23%; text-align: right; padding-right: 0; padding-left: 1.2mm; white-space: nowrap; }
+.slip-table .s-empty { text-align: center; padding: 4mm 0; }
+.slip-sum { border-top: 1px dashed #000; padding-top: 2mm; }
+.slip-grand { margin-top: 1mm; padding: 1.5mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; font-size: 13px; }
+.slip-foot { text-align: center; margin-top: 4mm; font-size: 11px; }
+#printArea { display: none; }
+
+/* Printing: only the slip goes on paper */
+@media print {
+  @page { margin: 8mm; }
+  body.printing-slip > *:not(#printArea) { display: none !important; }
+  body.printing-slip { background: #fff !important; }
+  body.printing-slip #printArea { display: block !important; }
+  body.printing-slip #printArea .slip { margin: 0 auto; box-shadow: none; padding-top: 0; }
+  .slip, .slip * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
